@@ -1,0 +1,51 @@
+<section class="dashboard-page">
+  <header>
+    <h1>Dashboard</h1>
+    <p>Realtime overview of attendance, cameras, and clothing analytics.</p>
+  </header>
+
+  @if (loading()) {
+    <p class="state">Loading dashboard...</p>
+  } @else if (error()) {
+    <p class="state error">{{ error() }}</p>
+  } @else if (info()) {
+    <p class="state">{{ info() }}</p>
+  } @else {
+    <div class="stats-grid">
+      <article class="card stat-card">
+        <h3>Total Employees</h3>
+        <strong>{{ stats()?.totalEmployees ?? 0 }}</strong>
+      </article>
+      <article class="card stat-card">
+        <h3>Currently Present</h3>
+        <strong>{{ stats()?.totalPresent ?? 0 }}</strong>
+      </article>
+      <article class="card stat-card">
+        <h3>Camera Count</h3>
+        <strong>{{ stats()?.totalCameras ?? 0 }}</strong>
+      </article>
+    </div>
+
+    <div class="panels">
+      <article class="card chart-card">
+        <h2>Color Distribution</h2>
+        <canvas #colorsChart></canvas>
+      </article>
+
+      <article class="card camera-card">
+        <h2>Camera Status</h2>
+        <div class="camera-list">
+          @for (camera of cameras(); track camera.id) {
+            <div class="camera-item">
+              <span>{{ camera.location }}</span>
+              <small>{{ camera.type }}</small>
+            </div>
+          }
+          @if (cameras().length === 0) {
+            <p class="state">No camera records yet. System still runs with Live Camera feed.</p>
+          }
+        </div>
+      </article>
+    </div>
+  }
+</section>

@@ -1,0 +1,77 @@
+<section class="live-page">
+  <header>
+    <h1>Live Camera Monitor</h1>
+    <p>Real-time employee face + clothing color analysis from your webcam feed.</p>
+  </header>
+
+  <div class="layout">
+    <article class="card video-card">
+      <div class="video-toolbar">
+        <span class="chip">Camera: {{ cameraId() }}</span>
+        <div class="actions">
+          <button type="button" (click)="startCamera()" [disabled]="isCameraOn()">Start Camera</button>
+          <button type="button" class="secondary" (click)="stopCamera()" [disabled]="!isCameraOn()">Stop Camera</button>
+          <button type="button" (click)="analyzeOnce()" [disabled]="!isCameraOn() || isAnalyzing()">Analyze Once</button>
+          <button type="button" (click)="startAnalysis()" [disabled]="!isCameraOn() || isAnalyzing()">Live Analyze</button>
+          <button type="button" class="secondary" (click)="stopAnalysis()" [disabled]="!isAnalyzing()">Pause</button>
+        </div>
+
+        <div class="register-row">
+          <label for="employeeIdInput">Employee ID</label>
+          <input
+            id="employeeIdInput"
+            type="text"
+            [ngModel]="employeeIdToRegister()"
+            (ngModelChange)="employeeIdToRegister.set($event)"
+            placeholder="employee_1"
+          />
+          <button type="button" (click)="registerCurrentFace()" [disabled]="!isCameraOn()">Register This Face</button>
+        </div>
+      </div>
+
+      <div class="video-frame">
+        <video #videoElement muted playsinline></video>
+      </div>
+      <canvas #canvasElement class="hidden-canvas"></canvas>
+
+      @if (error()) {
+        <p class="state error">{{ error() }}</p>
+      }
+      @if (info()) {
+        <p class="state">{{ info() }}</p>
+      }
+
+      <div class="card help-card">
+        <h3>How This Works</h3>
+        <p>1. Go to Employees page and create employee.</p>
+        <p>2. Come back here, enter employee ID, click Register This Face while one face is visible.</p>
+        <p>3. Click Analyze Once or Live Analyze to detect employee and shirt color.</p>
+        <p>4. Camera turns off when you leave this page by design (privacy + browser resource saving).</p>
+        <p>Color detection is automatic. You do not add colors manually. If you wear black, result should be BLACK after analysis.</p>
+      </div>
+    </article>
+
+    <article class="card insights-card">
+      <h2>Latest Detection</h2>
+      <div class="insights-grid">
+        <div class="metric">
+          <small>Employee ID</small>
+          <strong>{{ result()?.employeeId || 'unknown' }}</strong>
+        </div>
+        <div class="metric">
+          <small>Face Confidence</small>
+          <strong>{{ confidencePercent() }}%</strong>
+        </div>
+        <div class="metric">
+          <small>Detected Color</small>
+          <strong>{{ result()?.color || 'NONE' }}</strong>
+        </div>
+        <div class="metric">
+          <small>Color Count</small>
+          <strong>{{ result()?.count ?? 0 }}</strong>
+        </div>
+      </div>
+      <p class="timestamp">{{ result()?.timestamp || 'No frame analyzed yet' }}</p>
+    </article>
+  </div>
+</section>

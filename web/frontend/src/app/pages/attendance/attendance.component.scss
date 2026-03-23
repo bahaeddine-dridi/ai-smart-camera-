@@ -1,0 +1,54 @@
+.attendance-page {
+  display: grid;
+  gap: 1rem;
+}
+
+header h1 {
+  margin: 0;
+}
+
+header p {
+  margin-top: 0.35rem;
+  color: var(--muted);
+}
+
+.filters {
+  display: flex;
+  gap: 0.9rem;
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+.filters label {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--muted);
+}
+
+.filter-actions {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table tbody tr:hover {
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.status {
+  display: inline-block;
+  min-width: 44px;
+  text-align: center;
+  padding: 0.2rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.2);
+  color: #86efac;
+}
+
+.status.out {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+}

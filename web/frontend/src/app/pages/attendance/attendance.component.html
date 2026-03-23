@@ -1,0 +1,63 @@
+<section class="attendance-page">
+  <header>
+    <h1>Attendance</h1>
+    <p>Filter and inspect IN/OUT events by date and employee.</p>
+  </header>
+
+  <article class="card">
+    <form [formGroup]="filterForm" (ngSubmit)="load()" class="filters">
+      <label>
+        Date
+        <input type="date" formControlName="date" />
+      </label>
+      <label>
+        Employee ID
+        <input type="number" formControlName="employeeId" />
+      </label>
+      <div class="filter-actions">
+        <button type="submit">Apply</button>
+        <button type="button" class="secondary" (click)="reset()">Reset</button>
+      </div>
+    </form>
+  </article>
+
+  <article class="card">
+    @if (loading()) {
+      <p class="state">Loading attendance...</p>
+    } @else if (error()) {
+      <p class="state error">{{ error() }}</p>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Employee</th>
+              <th>Camera</th>
+              <th>Timestamp</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of rows(); track row.id) {
+              <tr>
+                <td>{{ row.id }}</td>
+                <td>{{ row.employeeName }} (#{{ row.employeeId }})</td>
+                <td>{{ row.cameraId }}</td>
+                <td>{{ row.timestamp | date: 'medium' }}</td>
+                <td>
+                  <span class="status" [class.out]="row.status === 'OUT'">{{ row.status }}</span>
+                </td>
+              </tr>
+            }
+            @if (rows().length === 0) {
+              <tr>
+                <td colspan="5" class="state">No attendance rows yet. Start Live Analyze and keep a registered employee in front of camera.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </article>
+</section>

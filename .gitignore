@@ -1,0 +1,62 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Secrets / local env
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# ML / data artifacts
+*.pt
+*.zip
+*.onnx
+*.h5
+*.ckpt
+*.npy
+*.npz
+*.pkl
+*.joblib
+
+# Logs
+*.log
+logs/
+
+# Node / Angular
+node_modules/
+.npm/
+.pnpm-store/
+.angular/
+coverage/
+dist/
+
+# Java / Maven / Spring
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+.mvn/wrapper/maven-wrapper.jar
+
+# Build / temp
+tmp/
+temp/
+.cache/

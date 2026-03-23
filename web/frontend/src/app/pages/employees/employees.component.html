@@ -1,0 +1,82 @@
+<section class="employees-page">
+  <header>
+    <h1>Employees</h1>
+    <p>Manage employee profiles used by the AI attendance pipeline.</p>
+  </header>
+
+  <article class="card form-card">
+    <h2>{{ editingId() ? 'Edit Employee' : 'Add Employee' }}</h2>
+    <form [formGroup]="form" (ngSubmit)="submit()" class="form-grid">
+      <label>
+        Name
+        <input type="text" formControlName="name" />
+      </label>
+      <label>
+        Employee Code (AI)
+        <input type="text" formControlName="externalId" placeholder="employee_1" />
+      </label>
+      <label>
+        Role
+        <input type="text" formControlName="role" />
+      </label>
+      <label class="full">
+        Face Embedding (JSON/text)
+        <textarea rows="3" formControlName="faceEmbedding"></textarea>
+      </label>
+      <label class="checkbox">
+        <input type="checkbox" formControlName="active" />
+        Active
+      </label>
+      <div class="actions full">
+        <button type="submit">{{ editingId() ? 'Update' : 'Create' }}</button>
+        @if (editingId()) {
+          <button type="button" class="secondary" (click)="cancelEdit()">Cancel</button>
+        }
+      </div>
+    </form>
+  </article>
+
+  <article class="card">
+    <h2>Employee List</h2>
+    @if (loading()) {
+      <p class="state">Loading employees...</p>
+    } @else if (error()) {
+      <p class="state error">{{ error() }}</p>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Code</th>
+              <th>Name</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (employee of employees(); track employee.id) {
+              <tr>
+                <td>{{ employee.id }}</td>
+                <td>{{ employee.externalId }}</td>
+                <td>{{ employee.name }}</td>
+                <td>{{ employee.role }}</td>
+                <td>{{ employee.active ? 'Active' : 'Inactive' }}</td>
+                <td class="action-cell">
+                  <button type="button" class="small secondary" (click)="startEdit(employee)">Edit</button>
+                  <button type="button" class="small danger" (click)="delete(employee.id)">Delete</button>
+                </td>
+              </tr>
+            }
+            @if (employees().length === 0) {
+              <tr>
+                <td colspan="6" class="state">No employees yet. Create one and register face from Live Camera.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </article>
+</section>

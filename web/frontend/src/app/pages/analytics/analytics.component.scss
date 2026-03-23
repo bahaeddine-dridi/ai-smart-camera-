@@ -1,0 +1,28 @@
+.analytics-page {
+  display: grid;
+  gap: 1rem;
+}
+
+header h1 {
+  margin: 0;
+}
+
+header p {
+  margin-top: 0.35rem;
+  color: var(--muted);
+}
+
+.chart-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+canvas {
+  width: 100%;
+  max-height: 300px;
+}
+
+.card {
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}

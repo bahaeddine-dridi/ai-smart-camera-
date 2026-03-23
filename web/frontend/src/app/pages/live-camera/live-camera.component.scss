@@ -1,0 +1,115 @@
+.live-page {
+  display: grid;
+  gap: 1rem;
+}
+
+.layout {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 2fr 1fr;
+}
+
+.video-toolbar {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.chip {
+  display: inline-block;
+  width: fit-content;
+  border-radius: 999px;
+  padding: 0.3rem 0.65rem;
+  background: rgba(14, 165, 233, 0.2);
+  color: #bae6fd;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.register-row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.register-row label {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.register-row input {
+  max-width: 220px;
+}
+
+.video-frame {
+  margin-top: 0.85rem;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: #020617;
+}
+
+video {
+  width: 100%;
+  min-height: 320px;
+  object-fit: cover;
+}
+
+.hidden-canvas {
+  display: none;
+}
+
+.insights-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.metric {
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 12px;
+  padding: 0.8rem;
+}
+
+.metric small {
+  display: block;
+  color: var(--muted);
+}
+
+.metric strong {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 1.2rem;
+}
+
+.timestamp {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.help-card {
+  margin-top: 0.85rem;
+  border: 1px dashed rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.help-card h3 {
+  margin-bottom: 0.5rem;
+}
+
+.help-card p {
+  margin: 0.25rem 0;
+  color: var(--muted);
+}
+
+@media (max-width: 1050px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

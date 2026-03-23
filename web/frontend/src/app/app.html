@@ -1,0 +1,23 @@
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="dot"></span>
+      <div>
+        <strong>AI Attendance</strong>
+        <small>Operations Console</small>
+      </div>
+    </div>
+
+    <nav>
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/live-camera" routerLinkActive="active">Live Camera</a>
+      <a routerLink="/employees" routerLinkActive="active">Employees</a>
+      <a routerLink="/attendance" routerLinkActive="active">Attendance</a>
+      <a routerLink="/analytics" routerLinkActive="active">Analytics</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

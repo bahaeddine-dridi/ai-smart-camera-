@@ -1,0 +1,84 @@
+:host {
+  display: block;
+}
+
+.layout {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+}
+
+.sidebar {
+  border-right: 1px solid rgba(148, 163, 184, 0.2);
+  background: linear-gradient(180deg, rgba(8, 47, 73, 0.93), rgba(3, 7, 18, 0.95));
+  padding: 1.25rem;
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.brand .dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #f97316, #ea580c);
+}
+
+.brand strong {
+  color: #f8fafc;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+
+.brand small {
+  display: block;
+  color: #a7b5c6;
+  font-size: 0.76rem;
+}
+
+nav {
+  display: grid;
+  gap: 0.5rem;
+}
+
+nav a {
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+nav a:hover {
+  background: rgba(148, 163, 184, 0.15);
+}
+
+nav a.active {
+  color: #fff7ed;
+  background: linear-gradient(90deg, rgba(234, 88, 12, 0.35), rgba(217, 119, 6, 0.35));
+}
+
+.content {
+  padding: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-right: 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  }
+
+  nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
